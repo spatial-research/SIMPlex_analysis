@@ -16,15 +16,28 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 
 if ! conda env list | awk '{print $1}' | grep -qx simplex; then
   echo "Creating conda env 'simplex' ..."
-  conda env create -f environment/environment.yml
+  # conda < 23.10 uses the classic solver, which cannot solve this env; prefer mamba.
+  if command -v mamba >/dev/null 2>&1; then
+    mamba env create -f environment/environment.yml
+  else
+    conda env create -f environment/environment.yml
+  fi
 fi
 
+# Compiler activation scripts read unset variables; relax `set -u` while activating.
+set +u
 conda activate simplex
+set -u
 echo "Using R: $(which R) ($(R --version | head -1))"
 echo "Using Python: $(which python) ($(python --version 2>&1))"
 
 echo "Installing SpaGE (pinned in environment/spage.lock.json) ..."
 bash "$REPO_ROOT/environment/install_spage.sh"
+
+# macOS: work around two conda-compiler quirks when building R packages; see Makevars.macos.
+if [[ "$(uname)" == "Darwin" ]]; then
+  export R_MAKEVARS_USER="$REPO_ROOT/environment/Makevars.macos"
+fi
 
 unset RENV_PATHS_PREFIX RENV_PATHS_LIBRARY RENV_PATHS_LIBRARY_ROOT
 env -u RENV_PATHS_PREFIX -u RENV_PATHS_LIBRARY -u RENV_PATHS_LIBRARY_ROOT \
@@ -114,24 +127,26 @@ restore <- function(pkgs = NULL, rebuild = FALSE) {
 
 if (!kernel_only) {
   all_pkgs <- names(renv::lockfile_read(lockfile)$Packages)
-  arrow_stack <- c("arrow", "fgsea", "singlet")
+  # Installed one by one after the main restore, dependencies first.
+  arrow_stack <- c("arrow", "fastmatch", "fgsea", "limma", "statmod", "singlet")
 
   if (length(list.files(lib_path)) < 50L) {
     message("Restoring R packages (first run may take 30–60+ min) ...")
     restore(setdiff(all_pkgs, arrow_stack), rebuild = TRUE)
   }
 
-  Sys.setenv(PKG_CXXFLAGS = "-std=gnu++14")
   for (pkg in arrow_stack) {
     if (!requireNamespace(pkg, quietly = TRUE)) {
       message("Installing ", pkg, " ...")
+      # fgsea asks for C++11 but BH's Boost.Math needs C++14; arrow needs the default C++17.
+      Sys.setenv(PKG_CXXFLAGS = if (pkg == "fgsea") "-std=gnu++14" else "")
       tryCatch(restore(pkg, rebuild = TRUE), error = function(e) {
         message(pkg, ": ", conditionMessage(e))
       })
     }
   }
 
-  for (p in c("here", "Seurat", "DoubletFinder", "semla")) {
+  for (p in c("here", "Seurat", "DoubletFinder", "semla", "arrow", "singlet")) {
     if (!requireNamespace(p, quietly = TRUE)) stop("Missing package: ", p, call. = FALSE)
   }
   source("config.R")
@@ -145,7 +160,9 @@ if (!requireNamespace("IRkernel", quietly = TRUE)) {
 kernel_name <- "simplex-renv"
 IRkernel::installspec(name = kernel_name, displayname = "R (simplex renv)", user = TRUE)
 
-kernel_json <- file.path(Sys.getenv("HOME"), ".local/share/jupyter/kernels", kernel_name, "kernel.json")
+# Jupyter's user data dir differs by OS (~/.local/share/jupyter, ~/Library/Jupyter).
+jupyter_data <- system2("jupyter", "--data-dir", stdout = TRUE)
+kernel_json <- file.path(jupyter_data, "kernels", kernel_name, "kernel.json")
 spec <- jsonlite::fromJSON(kernel_json)
 kern_env <- spec$env
 if (is.null(kern_env)) kern_env <- list()

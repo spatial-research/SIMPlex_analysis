@@ -2,6 +2,8 @@
 
 Reproducible R + Python stack for SIMPlex_analysis. **Single entry point:** `bash environment/setup.sh`.
 
+Needs `mamba` or conda ≥ 23.10; the older classic conda solver cannot solve this environment. The first run compiles the R packages from source (30–60+ min).
+
 ## Files
 
 | File | Role |
@@ -19,7 +21,7 @@ Reproducible R + Python stack for SIMPlex_analysis. **Single entry point:** `bas
 Conda pins the SpaGE runtime stack in `environment.yml`:
 
 - `numpy`, `pandas`, `scipy`, `scikit-learn`
-- `loompy` (pip; used from R via reticulate in notebooks)
+- `loompy` (used from R via reticulate in notebooks)
 
 **SpaGE** is not on PyPI. It is installed from GitHub at the commit in `spage.lock.json` via `install_spage.sh` (called automatically by `setup.sh`). Source is cloned to `environment/vendor/SpaGE/` (gitignored).
 
@@ -46,6 +48,6 @@ Restored from `renv.lock` into `environment/renv/library/` on first `setup.sh` r
 
 ## Jupyter
 
-Kernel name: **R (simplex renv)** (`simplex-renv`). All R notebooks under `scripts/jupyter/` use this kernel.
+Kernel name: **R (simplex renv)** (`simplex-renv`). All R notebooks under `scripts/analysis/` use this kernel.
 
-`scripts/jupyter/breast_cancer/spaGE.ipynb` uses the **`simplex` conda Python** (SpaGE + scientific stack from `environment.yml`). Select the Python 3 kernel tied to the `simplex` env, or run cells after `conda activate simplex`.
+`scripts/analysis/breast_cancer/spaGE.ipynb` uses the **`simplex` conda Python** (SpaGE + scientific stack from `environment.yml`). Select the Python 3 kernel tied to the `simplex` env, or run cells after `conda activate simplex`.
