@@ -2,7 +2,7 @@
 # (Fig. 2a, 2c, 2d, 2e, 2f; Extended Data Fig. 5c, 6b, 6c, 7b, 7c, 7d).
 # Mirrors scripts/jupyter/breast_cancer/analysis_majorLevel.ipynb (cell numbers = 0-based
 # positions in the notebook JSON) and runs from the deposited data only.
-# Run from the repo root: Rscript scripts/legacy/source_data_bc_major.R
+# Run from the repo root: Rscript scripts/extra/source_data_bc_major.R
 # Not graphs (no source data): Fig. 2b, 2d maps, 2g, 2h (HD bin-size maps), EDF 5d, 6a, 6d, 7a, 7e, 7f.
 suppressMessages({library(Seurat); library(semla); library(dplyr); library(tidyr)})
 source(here::here("config.R"))
@@ -307,7 +307,19 @@ wcsv(dp %>% transmute(gene = as.character(features.plot), celltype = as.characte
      "EDF5_c_marker_dotplot.csv")
 
 sn_population <- as.character(int.all$population)
-rm(int.all, dp); invisible(gc())
+
+# EDF 5a: nuclei per sample and per epithelial status (cells 23, 135; "Benign" = non-epithelial,
+# labelled Stromal/Immune)
+status <- ifelse(int.all$malignancy == "Benign", "Stromal/Immune", as.character(int.all$malignancy))
+edf5a <- bind_rows(
+  as.data.frame(table(group = as.character(int.all$sample)), responseName = "n_nuclei") %>% mutate(bar = "sample"),
+  as.data.frame(table(group = status), responseName = "n_nuclei") %>% mutate(bar = "epithelial_status")) %>%
+  group_by(bar) %>% mutate(proportion = n_nuclei / sum(n_nuclei), n_total = sum(n_nuclei)) %>% ungroup() %>%
+  select(bar, group, n_nuclei, proportion, n_total)
+wcsv(edf5a, "EDF5_a_nuclei_per_sample_and_status.csv")
+wcsv(data.frame(panel = "EDF5_a", n_nuclei = ncol(int.all), n_samples = length(unique(int.all$sample)),
+                n_counts = "nuclei in the integrated SIMPlex breast cancer object"), "EDF5_a_n.csv")
+rm(int.all, dp, status); invisible(gc())
 
 # BC atlas (cells 20/27)
 bc_atlas <- readRDS(paste0(EXT_REFS, "/BC_atlas/miniatlas.rds"))

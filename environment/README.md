@@ -48,6 +48,6 @@ Restored from `renv.lock` into `environment/renv/library/` on first `setup.sh` r
 
 ## Jupyter
 
-Kernel name: **R (simplex renv)** (`simplex-renv`). All R notebooks under `scripts/analysis/` use this kernel.
+Kernel name: **R (simplex renv)** (`simplex-renv`). All R notebooks under `scripts/jupyter/` use this kernel.
 
-`scripts/analysis/breast_cancer/spaGE.ipynb` uses the **`simplex` conda Python** (SpaGE + scientific stack from `environment.yml`). Select the Python 3 kernel tied to the `simplex` env, or run cells after `conda activate simplex`.
+`scripts/jupyter/breast_cancer/spaGE.ipynb` uses the **`simplex` conda Python** (SpaGE + scientific stack from `environment.yml`). Select the Python 3 kernel tied to the `simplex` env, or run cells after `conda activate simplex`.

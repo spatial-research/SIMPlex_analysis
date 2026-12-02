@@ -166,10 +166,18 @@ dot_note <- paste("DotPlot(col.min = 0, dot.min = 0): avg_expression = mean of e
                   "clipped to [0, 2.5]); dot size = pct_expressing. Genes = top 5 by avg_log2FC per cell type among",
                   "FindAllMarkers(only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25) hits with p_val_adj < 0.01;",
                   "marker_of = first cell type the gene was selected for")
+# The deposited object was built with Seurat 4.1.4 (snMB@version). Marker genes are ranked with Seurat 4's
+# fold change, log2(mean(expm1(data)) + 1) per group (Seurat >= 5 computes avg_log2FC differently), and the
+# table is put in Seurat 4 order (labels, then p_val, then decreasing avg_log2FC) before the top-5 selection.
+find_markers_v4 <- function(object) {
+  FindAllMarkers(object, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25, verbose = FALSE,
+                 mean.fxn = function(x) log2(rowMeans(expm1(x)) + 1)) %>%
+    arrange(cluster, p_val, desc(avg_log2FC))
+}
 
 # EDF 1e: subclass (cell 34, first half)
-Idents(snMB) <- snMB$subclass
-sn.markers.subclass <- FindAllMarkers(snMB, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25, verbose = FALSE)
+Idents(snMB) <- factor(snMB$subclass)  # labels sorted alphabetically, as Seurat 4 set them
+sn.markers.subclass <- find_markers_v4(snMB)
 AllMarkers.F <- sn.markers.subclass %>%
   filter(p_val_adj < 0.01)
 top5CL <- AllMarkers.F %>%
@@ -182,8 +190,8 @@ w(top5CL, "EDF1_e_top5_markers.csv")
 w(mutate(res$n, n_counts = "nuclei per cell type (deposited snRNA.rds)", plot = dot_note), "EDF1_e_n.csv")
 
 # EDF 1f: tax4 (cell 34, second half; the notebook's DotPlot has group.by = "", taken to mean "tax4")
-Idents(snMB) <- snMB$tax4
-sn.markers.tax4 <- FindAllMarkers(snMB, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25, verbose = FALSE)
+Idents(snMB) <- factor(snMB$tax4)  # labels sorted alphabetically, as Seurat 4 set them
+sn.markers.tax4 <- find_markers_v4(snMB)
 AllMarkers.F <- sn.markers.tax4 %>%
   filter(p_val_adj < 0.01)
 top5CL <- AllMarkers.F %>%
@@ -197,8 +205,8 @@ w(mutate(res$n, n_counts = "nuclei per cell type (deposited snRNA.rds)", plot = 
 
 # EDF 1g: Allen cortex labels, cortical layer subset (cell 38)
 layers <- c("L2/3 IT", "L4", "L5 IT", "L5 PT", "L6 CT", "L6 IT", "L6b")
-Idents(snMB) <- snMB$allen_cortex
-sn.markers.allen <- FindAllMarkers(snMB, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25, verbose = FALSE)
+Idents(snMB) <- factor(snMB$allen_cortex)  # labels sorted alphabetically, as Seurat 4 set them
+sn.markers.allen <- find_markers_v4(snMB)
 AllMarkers.F <- sn.markers.allen %>%
   filter(p_val_adj < 0.01)
 top5CL <- AllMarkers.F %>%

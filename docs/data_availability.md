@@ -60,7 +60,7 @@ Raw FASTQs and source microscopy are **not** bundled in the main Zenodo processe
   - **4411:** `4411FFPE`, `4411SNAPFix`, `4411GEX`
 - Used by:
   - `breast_cancer/analysis_majorLevel.ipynb` (Extended Data Fig. 2; loads `4066_integrated_seuarat_object.rds` and subsets `4066FFPE` as `snPatho_FFPE`)
-  - `scripts/analysis/technical/metrics_comparison.ipynb` (FFPE samples only: `4066FFPE`, `4399FFPE_run1`, `4411FFPE`; labelled `snPatho_<sample_id>`)
+  - `scripts/jupyter/technical/metrics_comparison.ipynb` (FFPE samples only: `4066FFPE`, `4399FFPE_run1`, `4411FFPE`; labelled `snPatho_<sample_id>`)
 
 ### Mouse brain atlas — Zeisel et al. 2018
 > Zeisel A *et al.* adolescent mouse brain scRNA-seq (Linnarsson lab).

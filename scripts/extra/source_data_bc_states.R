@@ -1,5 +1,5 @@
 ## Source Data for the breast cancer cell-state panels (Fig. 3b,c,e,g,h; Extended Data Fig. 8a-f, 9a-c, 10a-d).
-## Run from the repo root (simplex env):  Rscript scripts/legacy/source_data_bc_states.R
+## Run from the repo root (simplex env):  Rscript scripts/extra/source_data_bc_states.R
 ## Writes one CSV per graph panel to data/source_data/panels/ (plus *_stats.csv / *_n.csv).
 ##
 ## Code mirrors scripts/jupyter/breast_cancer/analysis_cellStateLevel.ipynb ("CSL") and
@@ -326,7 +326,8 @@ for (lin in names(lin_states)) {
 # Done on the metadata only (same nuclei, avoids copying the 14 GB object); in the deposited object
 # these labels are already NA, leaving the 52 final states.
 meta <- int.all@meta.data
-meta <- meta[which(!meta$subpopulation %in% c("B-cells", "CAFs", "T-cells", "Myeloid", "Plasmablasts",
+meta <- meta[which(!is.na(meta$subpopulation) &
+                   !meta$subpopulation %in% c("B-cells", "CAFs", "T-cells", "Myeloid", "Plasmablasts",
                                               "immune_undefined", "CAF_unassigned", "apCAF_TNBC-enriched")), ]
 distribution_data <- function(meta, metadata_column, fill) {
   plot_data <- meta %>%

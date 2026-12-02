@@ -10,7 +10,7 @@ Download `figs.tar` from the record and extract on top of this folder, or regene
 
 ## Layout
 
-Folders mirror `FIGS_ROOT` in [`config.R`](../config.R) and map to notebooks under `scripts/analysis/`:
+Folders mirror `FIGS_ROOT` in [`config.R`](../config.R) and map to notebooks under `scripts/jupyter/`:
 
 ```
 figs/

@@ -2,7 +2,7 @@
 
 Mapping of analysis notebook outputs to manuscript figures. Run notebooks in the order listed in the [README](../README.md#5-run-the-pipeline).
 
-All script paths are relative to `scripts/analysis/`.
+All script paths are relative to `scripts/jupyter/`.
 
 Revision figure PDFs: `remove_before_submission/manuscript_review/figs/`.
 
