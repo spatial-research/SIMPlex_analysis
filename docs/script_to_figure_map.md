@@ -54,7 +54,7 @@ Source Data: tabs of `data/source_data/Source Data <figure>.xlsx`, written by `s
 | EDF | Content | Script |
 |-----|---------|--------|
 | 2 | BC nuclei and transcriptomic QC (FF + FFPE; cross-cohort, 2h). 2a–c, f, g are flow cytometry and nuclei counting | `qc_doubletRemoval.ipynb` · `technical/metrics_comparison.ipynb` (2h) |
-| 3 | Nuclei integrity across FFPE section thicknesses (FANS + confocal). 3c right is redrawn from the per-nucleus exports | — (FlowJo; data `data/other/FANS/`; Source Data `scripts/extra/source_data_fans.R`) |
+| 3 | Nuclei integrity across FFPE section thicknesses (FANS + confocal). 3c is drawn from its Source Data | — (FlowJo; data `data/other/FANS/`; Source Data `scripts/extra/source_data_fans.R`); 3c: `scripts/extra/plot_fans_edf3c.R` → `figs/FANS/EDF3c.pdf` |
 | 4 | Prostate Visium HD SIMPlex profiling | `qc_doubletRemoval.ipynb` + `prostate_cancer/integrative_prostate.ipynb` |
 | 5 | Cross-patient BC integration; marker dot plot; major-lineage spatial maps | `breast_cancer/analysis_majorLevel.ipynb` |
 | 6 | Histopathology / CTA vs deconvolution. 6b: cell-type proportions within histopathology labels | `breast_cancer/analysis_majorLevel.ipynb` |

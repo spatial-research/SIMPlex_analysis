@@ -81,13 +81,14 @@ SIMPlex_analysis/
 | `scripts/jupyter/breast_cancer/spaGE.ipynb`          | Visium HD SpaGE gene imputation → `figs/spaGE/` (Fig. 1j)                                               |
 
 
-Extended Data Fig. 3 (nuclei integrity across FFPE section thicknesses) is experimental flow cytometry (FANS) and microscopy, analysed in FlowJo, not in the notebooks. Its data are in `data/other/FANS/` and its Source Data come from `scripts/extra/source_data_fans.R`.
+Extended Data Fig. 3 (nuclei integrity across FFPE section thicknesses) is experimental flow cytometry (FANS) and microscopy, analysed in FlowJo, not in the notebooks. Its data are in `data/other/FANS/`; `scripts/extra/source_data_fans.R` writes its Source Data, and `scripts/extra/plot_fans_edf3c.R` draws panel c from that Source Data (`figs/FANS/EDF3c.pdf`).
 
 See `[docs/script_to_figure_map.md](docs/script_to_figure_map.md)` for a per-panel narrative.
 
 ### Source Data
 
 1. `Rscript scripts/extra/source_data_<topic>.R` (five scripts: `mouse_brain`, `qc_prostate`, `fans`, `bc_major`, `bc_states`) recompute the plotted values and statistics from the deposited data and write one CSV per table to `data/source_data/panels/`. File names carry the panel labels used during the analysis (e.g. `Fig2_e_…`).
+   Extended Data Fig. 3c is then drawn from its Source Data: `Rscript scripts/extra/plot_fans_edf3c.R` → `figs/FANS/EDF3c.pdf`.
 2. `python3 scripts/extra/package_source_data.py` writes the files submitted with the paper: `data/source_data/Source Data Fig. 1.xlsx` … `Source Data Extended Data Fig. 10.xlsx`, one sheet per panel named by its manuscript label. `[resources/source_data_panel_map.csv](resources/source_data_panel_map.csv)` maps the analysis labels to the manuscript panels (e.g. `Fig2_e` → Fig. 1g). It also writes `statistics_summary.csv` (every test with its manuscript panel) and `source_data_manifest.csv` (file sizes; each file must stay under 30 MB). Python standard library only.
 
 ---
