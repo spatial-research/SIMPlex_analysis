@@ -8,7 +8,7 @@ Mirrors the manuscript "Code and Data availability" section. Use alongside [`dat
 
 **Zenodo** — [DOI 10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)
 
-Contains: `single_nuclei.tar`, `spatial.tar`, `other.tar`, `figs.tar`, and `sample_metadata.csv` — R objects (`.rds`), CTA and histopathology CSVs, Xenium outputs (patients 4, 5), SpaceRanger outputs, CellRanger / CellBender matrices, prostate and mouse brain processed data, and external reference files under `data/other/`.
+Contains: `single_nuclei.tar`, `spatial_spaceranger.tar`, `spatial_r_objects.tar`, `spatial_xenium.tar`, `other.tar`, `figs.tar`, and `sample_metadata.csv` — R objects (`.rds`), CTA and histopathology CSVs, Xenium outputs (patients 4, 5), SpaceRanger outputs, CellRanger / CellBender matrices, prostate and mouse brain processed data, and external reference files under `data/other/`.
 
 The git repository additionally tracks extended specimen metadata and snRNA QC metrics in [`resources/sample_metadata_metrics.csv`](../resources/sample_metadata_metrics.csv) (clinical fields, preservation method, CellBender/final nuclei counts, median genes/UMIs per nucleus).
 
@@ -16,13 +16,13 @@ After download, extract the `.tar` archives into the repo root:
 
 - `data/single_nuclei/` — CellRanger, CellBender, snRNA RDS
 - `data/spatial/` — SpaceRanger, Xenium, Visium Seurat objects
-- `data/other/` — external references, CTA, histopathology
+- `data/other/` — external references, CTA, histopathology, FANS flow cytometry (`other/FANS/`, EDF 3)
 
 Processed layers are present and barcode-verified. The analysis notebooks do **not** require raw FASTQs.
 
 ## Raw sequencing data (separate deposit)
 
-Raw FASTQs and source microscopy are **not** bundled in the main Zenodo processed archive. They are deposited in a **separate** public repository (linked from the Zenodo record), using the same directory layout as `data/raw_data/` in this project (documented in [`data/README.md`](../data/README.md)).
+Raw FASTQs and source microscopy are **not** bundled in the main Zenodo processed archive. They will be deposited in a **separate** public repository (in preparation; accession to be added), using the same directory layout as `data/raw_data/` in this project (documented in [`data/README.md`](../data/README.md)).
 
 | Cohort | Modality | Notes |
 |--------|----------|--------|
@@ -59,7 +59,7 @@ Raw FASTQs and source microscopy are **not** bundled in the main Zenodo processe
   - **4399:** `4399FFPE_run1`, `4399SNAPFix`, `4399GEX`
   - **4411:** `4411FFPE`, `4411SNAPFix`, `4411GEX`
 - Used by:
-  - `breast_cancer/analysis_majorLevel.ipynb` (Extended Data Fig. 2; loads `4066_integrated_seuarat_object.rds` and subsets `4066FFPE` as `snPatho_FFPE`)
+  - `breast_cancer/analysis_majorLevel.ipynb` (Extended Data Fig. 2; reads this file as `4066_snPatho.rds`, so rename or link `4066_integrated_seuarat_object.rds` to that name; subsets `4066FFPE` as `snPatho_FFPE`)
   - `scripts/jupyter/technical/metrics_comparison.ipynb` (FFPE samples only: `4066FFPE`, `4399FFPE_run1`, `4411FFPE`; labelled `snPatho_<sample_id>`)
 
 ### Mouse brain atlas — Zeisel et al. 2018
@@ -90,11 +90,12 @@ Raw FASTQs and source microscopy are **not** bundled in the main Zenodo processe
 - Location: `data/other/external_references/PCa_atlas/PCa_atlas_annotated_Oct23_update.rds`
 - Used by: `prostate_cancer/integrative_prostate.ipynb`
 
-## Software versions (from manuscript)
+## Software versions
 
-- CellRanger v7.1.0 — GRCh38 2020-A + Human/Mouse Transcriptome Probe Sets v1.0.1
-- SpaceRanger (Visium CytAssist + Visium HD)
-- CellBender v0.3+ — separate conda env: [`environment/cellbender.yml`](../environment/cellbender.yml)
-- **R analysis environment** — R 4.3.3, Seurat v5.x, DoubletFinder >= 2.0.6, semla, harmony, singlet, … pinned in [`environment/renv.lock`](../environment/renv.lock); conda system libraries in [`environment/environment.yml`](../environment/environment.yml). One-step install: `bash environment/setup.sh`
+- CellRanger 7.1.0 — GRCh38-2020-A / mm10-2020-A; Chromium Human/Mouse Transcriptome Probe Sets v1.0.1 (Visium Human Transcriptome Probe Set v2.0 for the patient 5 HD and prostate snRNA-seq)
+- SpaceRanger 2.0.1 (BC patients 1, 2, 4, 10; mouse brain), 2.1.0 (BC patients 3, 5, 6, 7, 9), 2.1.1 (BC patient 8), 3.0.0 (Visium HD)
+- Xenium Onboard Analysis 1.4.0.6 (panel hBreast_100g: 280 predesigned + 100 custom genes)
+- CellBender 0.3.0 — separate conda env: [`environment/cellbender.yml`](../environment/cellbender.yml)
+- **R analysis environment** — R 4.3.3, Seurat 5.2.1 (mouse brain snRNA-seq object built with Seurat 4.1.4), DoubletFinder 2.0.6, semla, harmony, singlet, … pinned in [`environment/renv.lock`](../environment/renv.lock); conda system libraries in [`environment/environment.yml`](../environment/environment.yml). One-step install: `bash environment/setup.sh`
 - QuPath v5.0.1 (CTA generation)
 - Scanpy v1.9 — Xenium annotation (Python; outside this R repo)

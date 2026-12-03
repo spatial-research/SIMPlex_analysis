@@ -1,4 +1,5 @@
-# Source Data for the mouse brain graph panels: Fig. 1d, Fig. 1e, Extended Data Fig. 1b, 1e, 1f, 1g.
+# Source Data for the mouse brain graph panels: published Extended Data Fig. 1c, 1d, 1e, 1i, 1j, 1k.
+# Output file names and comments below use the analysis labels; resources/source_data_panel_map.csv maps them to the published panels.
 # Run from the repo root with the deposited data in data/. Writes CSVs to data/source_data/panels/.
 # Note: the notebooks call require(tidyverse), which is not in environment/renv.lock; tidyr and dplyr
 # (the parts they use) are loaded instead.

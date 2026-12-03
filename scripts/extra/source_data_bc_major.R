@@ -1,9 +1,10 @@
 # Source Data for the breast cancer major-level analyses
-# (Fig. 2a, 2c, 2d, 2e, 2f; Extended Data Fig. 5c, 6b, 6c, 7b, 7c, 7d).
+# (published Fig. 1d, 1f, 1g, 1h; Extended Data Fig. 5c, 6b, 6c, 6d, 7b, 7c, 7d).
+# Output file names and comments below use the analysis labels; resources/source_data_panel_map.csv maps them to the published panels.
 # Mirrors scripts/jupyter/breast_cancer/analysis_majorLevel.ipynb (cell numbers = 0-based
 # positions in the notebook JSON) and runs from the deposited data only.
 # Run from the repo root: Rscript scripts/extra/source_data_bc_major.R
-# Not graphs (no source data): Fig. 2b, 2d maps, 2g, 2h (HD bin-size maps), EDF 5d, 6a, 6d, 7a, 7e, 7f.
+# Not graphs (no source data): published Fig. 1e, 1f maps, 1i, Extended Data Fig. 5d, 6a, 6e, 7a, 7e, 7f, 7g (HD bin-size maps).
 suppressMessages({library(Seurat); library(semla); library(dplyr); library(tidyr)})
 source(here::here("config.R"))
 
@@ -76,12 +77,12 @@ heat_long <- function(m, assay_id) {
 }
 # Cell 59 draws these with heatmap3(symm = TRUE, scale = "none"); heatmap3 only transposes the
 # matrix before image() when (!symm || scale != "none"), so the drawn heatmap is t(SCC):
-# the tile at row label X / column label y holds SCC(deconvolved <type of y>, module <of X>).
-# plot_row_label / plot_column_label give each value's position in the drawn heatmap.
+# rows are marker modules and columns are deconvolved cell types. The published figures (Fig. 1g,
+# Extended Data Fig. 7b) label the axes and tick labels accordingly.
+# plot_row_label / plot_column_label give each value's position in the heatmap.
 ucell_long <- function(m, assay_id) {
   heat_long(m, assay_id) %>% rename(marker_module = reference_label) %>%
-    mutate(plot_row_label = names(correspondences)[match(marker_module, unlist(correspondences))],
-           plot_column_label = unlist(correspondences)[match(deconvolved_celltype, names(correspondences))])
+    mutate(plot_row_label = marker_module, plot_column_label = deconvolved_celltype)
 }
 correspondences <- list("B-cells" = "bcell", "T-cells" = "tcell", "Plasmablasts" = "plasmablast", "Myeloid" = "myeloid",
                         "Epithelial" = "epithelial", "CAFs" = "fibroblast", "Endothelial" = "endothelial", "PVL" = "pvl")

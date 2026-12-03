@@ -6,7 +6,7 @@ suppressMessages({
 })
 source(here::here("config.R"))
 
-# Source Data for EDF 2d, 2e, 2h and EDF 4a, 4b, 4e (current numbering).
+# Source Data for Extended Data Fig. 2d, 2e, 2h and 4a, 4b, 4e.
 # Run from the repo root on the deposited data. Writes CSVs to data/source_data/panels/.
 
 OUT <- file.path(DATA_ROOT, "source_data", "panels")

@@ -1,4 +1,5 @@
-## Source Data for the breast cancer cell-state panels (Fig. 3b,c,e,g,h; Extended Data Fig. 8a-f, 9a-c, 10a-d).
+## Source Data for the breast cancer cell-state panels (published Fig. 2e, 2g, 2h; Extended Data Fig. 8a-f, 9a-d, 10a-d, 10h).
+## Output file names and comments below use the analysis labels; resources/source_data_panel_map.csv maps them to the published panels.
 ## Run from the repo root (simplex env):  Rscript scripts/extra/source_data_bc_states.R
 ## Writes one CSV per graph panel to data/source_data/panels/ (plus *_stats.csv / *_n.csv).
 ##
