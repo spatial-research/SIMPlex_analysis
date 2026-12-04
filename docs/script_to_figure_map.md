@@ -44,10 +44,9 @@ Source Data: tabs of `data/source_data/Source Data <figure>.xlsx`, written by `s
 | 1e | Matched Visium QC (MB 1.1, MB 1.2) | `mouse_brain/qc_metrics.ipynb` | ✓ |
 | 1f | Flow cytometry profile | — (FACS) | — |
 | 1g | Countess nuclei count | — (instrument output) | — |
-| 1h | Mouse brain snRNA UMAP + deconvolution of the matched section | `mouse_brain/sn_analysis.ipynb` + `mouse_brain/spatial_analysis.ipynb` (semla `RunNNLS()`) | — (UMAP, maps) |
-| 1i | Major cell types: UMAP, marker dot plot, deconvolution | `mouse_brain/sn_analysis.ipynb` + `mouse_brain/spatial_analysis.ipynb` | ✓ (dot plot) |
-| 1j | Fine-grained cell types: dot plot, deconvolution | same | ✓ (dot plot) |
-| 1k | Allen cortex layers: UMAP, laminar deconvolution, dot plot | same | ✓ (dot plot) |
+| 1h | Mouse brain snRNA UMAP + deconvolution of the matched section, incl. ependymal and choroid epithelial cells | `mouse_brain/sn_analysis.ipynb` + `mouse_brain/spatial_analysis.ipynb` (semla `RunNNLS()`) | — (UMAP, maps) |
+| 1i | Fine-grained cell types: UMAP, dot plot, deconvolution | same | ✓ (dot plot) |
+| 1j | Allen cortex layers: UMAP, laminar deconvolution, dot plot | same | ✓ (dot plot) |
 
 ## Extended Data Figures 2–10
 
@@ -129,7 +128,8 @@ Notebook comments, figure output names and the Source Data CSV names in `data/so
 | Fig. 3h, i | Fig. 2h, i |
 | Extended Data Fig. 1a | Extended Data Fig. 1a |
 | Extended Data Fig. 1b–d | Extended Data Fig. 1e–g |
-| Extended Data Fig. 1e–g | Extended Data Fig. 1i–k |
+| Extended Data Fig. 1e | dropped (its deconvolution maps moved into Extended Data Fig. 1h) |
+| Extended Data Fig. 1f, g | Extended Data Fig. 1i, j |
 | Extended Data Fig. 6a | Extended Data Fig. 6a |
 | Extended Data Fig. 6b–d | Extended Data Fig. 6c–e |
 | Extended Data Fig. 9a, b | Extended Data Fig. 9a, b |

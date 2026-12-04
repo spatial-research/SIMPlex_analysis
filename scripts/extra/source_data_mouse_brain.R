@@ -1,4 +1,4 @@
-# Source Data for the mouse brain graph panels: published Extended Data Fig. 1c, 1d, 1e, 1i, 1j, 1k.
+# Source Data for the mouse brain graph panels: published Extended Data Fig. 1c, 1d, 1e, 1i, 1j.
 # Output file names and comments below use the analysis labels; resources/source_data_panel_map.csv maps them to the published panels.
 # Run from the repo root with the deposited data in data/. Writes CSVs to data/source_data/panels/.
 # Note: the notebooks call require(tidyverse), which is not in environment/renv.lock; tidyr and dplyr
@@ -176,19 +176,7 @@ find_markers_v4 <- function(object) {
     arrange(cluster, p_val, desc(avg_log2FC))
 }
 
-# EDF 1e: subclass (cell 34, first half)
-Idents(snMB) <- factor(snMB$subclass)  # labels sorted alphabetically, as Seurat 4 set them
-sn.markers.subclass <- find_markers_v4(snMB)
-AllMarkers.F <- sn.markers.subclass %>%
-  filter(p_val_adj < 0.01)
-top5CL <- AllMarkers.F %>%
-  group_by(cluster) %>%
-  arrange(as.numeric(cluster)) %>%
-  top_n(wt = avg_log2FC, n = 5)
-res <- dot_source(snMB, top5CL, "subclass")
-w(res$dot, "EDF1_e_dotplot_subclass.csv")
-w(top5CL, "EDF1_e_top5_markers.csv")
-w(mutate(res$n, n_counts = "nuclei per cell type (deposited snRNA.rds)", plot = dot_note), "EDF1_e_n.csv")
+# Old EDF 1e (subclass dot plot) was dropped from the published figure, so it has no Source Data.
 
 # EDF 1f: tax4 (cell 34, second half; the notebook's DotPlot has group.by = "", taken to mean "tax4")
 Idents(snMB) <- factor(snMB$tax4)  # labels sorted alphabetically, as Seurat 4 set them

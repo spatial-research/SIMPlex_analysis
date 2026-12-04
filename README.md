@@ -63,8 +63,8 @@ SIMPlex_analysis/
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `scripts/jupyter/qc_doubletRemoval.ipynb`                     | Extended Data Fig. 2 (BC QC) · prostate QC inputs for Extended Data Fig. 4                                                                 |
 | `scripts/jupyter/mouse_brain/qc_metrics.ipynb`                | Extended Data Fig. 1e                                                                                                                      |
-| `scripts/jupyter/mouse_brain/sn_analysis.ipynb`               | Extended Data Fig. 1c, 1d, 1h–k                                                                                                            |
-| `scripts/jupyter/mouse_brain/spatial_analysis.ipynb`          | Extended Data Fig. 1h–k (deconvolution of the matched sections)                                                                            |
+| `scripts/jupyter/mouse_brain/sn_analysis.ipynb`               | Extended Data Fig. 1c, 1d, 1h–j                                                                                                            |
+| `scripts/jupyter/mouse_brain/spatial_analysis.ipynb`          | Extended Data Fig. 1h–j (deconvolution of the matched sections)                                                                            |
 | `scripts/jupyter/breast_cancer/annotation_majorLevel.ipynb`   | Per-sample nuclei annotation (optional; not panelized in current EDFs)                                                                     |
 | `scripts/jupyter/breast_cancer/analysis_majorLevel.ipynb`     | Fig. 1c–i · Extended Data Fig. 5–7                                                                                                         |
 | `scripts/jupyter/breast_cancer/analysis_cellStateLevel.ipynb` | Fig. 2 · Extended Data Fig. 8–10                                                                                                           |

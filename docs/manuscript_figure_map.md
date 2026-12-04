@@ -45,8 +45,8 @@ Paths below are relative to `figs/breast_cancer/` unless stated otherwise.
 | **c, d** | nFeature/nCount violins; gene–gene scatter (MB vs MFB) | `mouse_brain/sn_analysis.ipynb` (knitted HTML; `figs/mouse_brain/`) |
 | **e** | Matched Visium QC | `mouse_brain/qc_metrics.ipynb` (knitted HTML) |
 | **f, g** | Flow cytometry profile; Countess count | Experimental images |
-| **h** | snRNA UMAP + deconvolution of the matched section | `mouse_brain/sn_analysis.ipynb` + `spatial_analysis.ipynb` |
-| **i–k** | Major, fine-grained and cortex-layer annotation; dot plots; deconvolution | same |
+| **h** | snRNA UMAP + deconvolution of the matched section (incl. ependymal and choroid epithelial maps) | `mouse_brain/sn_analysis.ipynb` + `spatial_analysis.ipynb` |
+| **i, j** | Fine-grained and cortex-layer annotation; dot plots; deconvolution | same |
 
 ## Extended Data Figures 2–10
 
