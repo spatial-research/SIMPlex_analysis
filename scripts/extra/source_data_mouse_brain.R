@@ -9,6 +9,8 @@ source(here::here("config.R"))
 out_dir <- here::here("data/source_data/panels")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 w <- function(df, name) write.csv(df, file.path(out_dir, name), row.names = FALSE)
+# P values that underflow to 0 in double precision are written as "< 1e-300", never as 0.
+no_zero_p <- function(d, cols) mutate(d, across(all_of(cols), ~ ifelse(.x == 0, "< 1e-300", as.character(.x))))
 
 # Pearson correlation as drawn by ggpubr::stat_cor (cor.test, method = "pearson", two-sided).
 # P underflows to 0 in double precision for these n, so it is reported as "< 2.2e-16" and the exact
@@ -189,7 +191,7 @@ top5CL <- AllMarkers.F %>%
   top_n(wt = avg_log2FC, n = 5)
 res <- dot_source(snMB, top5CL, "tax4")
 w(res$dot, "EDF1_f_dotplot_tax4.csv")
-w(top5CL, "EDF1_f_top5_markers.csv")
+w(no_zero_p(top5CL, c("p_val", "p_val_adj")), "EDF1_f_top5_markers.csv")
 w(mutate(res$n, n_counts = "nuclei per cell type (deposited snRNA.rds)", plot = dot_note), "EDF1_f_n.csv")
 
 # EDF 1g: Allen cortex labels, cortical layer subset (cell 38)
@@ -205,7 +207,7 @@ top5CL <- AllMarkers.F %>%
 top5CL <- subset(top5CL, cluster %in% layers)
 res <- dot_source(snMB, top5CL, "allen_cortex", idents_keep = layers)
 w(res$dot, "EDF1_g_dotplot_allen_cortex_layers.csv")
-w(top5CL, "EDF1_g_top5_markers.csv")
+w(no_zero_p(top5CL, c("p_val", "p_val_adj")), "EDF1_g_top5_markers.csv")
 w(mutate(res$n, n_counts = "nuclei per cortical layer label (deposited snRNA.rds, subset to 7 layers)",
          plot = paste(dot_note, "(markers found across all 21 Allen labels, then subset to the 7 layers)")),
   "EDF1_g_n.csv")

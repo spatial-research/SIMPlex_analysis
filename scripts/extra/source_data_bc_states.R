@@ -24,6 +24,8 @@ source(here::here("config.R"))
 OUT <- here::here("data", "source_data", "panels")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 wcsv <- function(x, name, row.names = FALSE) write.csv(x, file.path(OUT, name), row.names = row.names)
+# P values that underflow to 0 in double precision are written as "< 1e-300", never as 0.
+no_zero_p <- function(d, cols) mutate(d, across(all_of(cols), ~ ifelse(.x == 0, "< 1e-300", as.character(.x))))
 # matrix -> CSV with the row names as first column
 wmat <- function(m, name, first_col = "cell_state") {
   df <- data.frame(rownames(m), as.data.frame(m, check.names = FALSE), check.names = FALSE)
@@ -423,7 +425,8 @@ cc <- top_stats %>%
   separate(interaction, into = c("ligand", "receptor"), sep = "_")
 cc_full <- top_stats %>% separate(interaction, into = c("ligand", "receptor"), sep = "_", remove = FALSE)
 wcsv(cc_full |> select(sender = cell_type1, receiver = cell_type2, ligand, receptor, score = value, scram_mean, scram_sd,
-                       p_val, p_val_adj_fdr = p_val_adj, interact_ratio, spatial_spearman_rho = spatial_corr),
+                       p_val, p_val_adj_fdr = p_val_adj, interact_ratio, spatial_spearman_rho = spatial_corr) |>
+       no_zero_p(c("p_val", "p_val_adj_fdr")),
      "EDF10_c_d_Fig3_h_all_filtered_interactions.csv")
 # EDF 10c: CCPlotR::cc_heatmap(cc) option "A" = number of interactions per sender/receiver pair
 heat_10c <- cc %>%

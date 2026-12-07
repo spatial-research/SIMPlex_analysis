@@ -11,6 +11,10 @@ source(here::here("config.R"))
 out_dir <- here::here("data/source_data/panels")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 wcsv <- function(df, name) write.csv(df, file.path(out_dir, name), row.names = FALSE)
+# Heatmap panels (published Fig. 1g, Extended Data Fig. 6c, 7b) show Spearman coefficients only and report no test:
+# their tables keep the descriptive columns (no test, P or correction; spots are not independent observations).
+descr <- function(d) d %>% select(panel, assay, reference, comparison, n, n_counts, rho) %>%
+  mutate(note = "Spearman correlation coefficient, descriptive (the figure reports no test)")
 
 # Box plot definition used by the notebook (ggplot2::geom_boxplot defaults; cells 61, 67, 106)
 box_def <- paste("geom_boxplot defaults: centre line = median, hinges = 25th/75th percentiles,",
@@ -88,12 +92,12 @@ correspondences <- list("B-cells" = "bcell", "T-cells" = "tcell", "Plasmablasts"
                         "Epithelial" = "epithelial", "CAFs" = "fibroblast", "Endothelial" = "endothelial", "PVL" = "pvl")
 # Fig. 2e = SIMPlex (patient-specific, patspec_major_map)
 wcsv(ucell_long(cors_ucell$patspec_major_map, "patspec_major_map"), "Fig2_e_scc_decon_vs_UCell.csv")
-wcsv(mutate(stats_ucell$patspec_major_map, panel = "Fig2_e"), "Fig2_e_stats.csv")
+wcsv(descr(mutate(stats_ucell$patspec_major_map, panel = "Fig2_e")), "Fig2_e_stats.csv")
 # EDF 7b = Technical SIMPlex (pooled, excluding matching patient = control_major_map) and BC Atlas
 wcsv(bind_rows(ucell_long(cors_ucell$control_major_map, "control_major_map"),
                ucell_long(cors_ucell$garvan_major_map, "garvan_major_map")),
      "EDF7_b_scc_decon_vs_UCell.csv")
-wcsv(bind_rows(stats_ucell$control_major_map, stats_ucell$garvan_major_map) %>% mutate(panel = "EDF7_b"), "EDF7_b_stats.csv")
+wcsv(descr(bind_rows(stats_ucell$control_major_map, stats_ucell$garvan_major_map) %>% mutate(panel = "EDF7_b")), "EDF7_b_stats.csv")
 
 # EDF 7c: summary = SCC of each cell type with its matching module (cell 61)
 summ_df <- function(cors, correspondences, label_col) {
@@ -270,7 +274,7 @@ wcsv(bind_rows(lapply(assays, function(a) heat_long(cors_cta[[a]], a))) %>%
        rename(cta_label = reference_label) %>% mutate(n_spots = length(shared_cells)) %>%
        group_by(assay, deconvolved_celltype) %>% mutate(row_zscore_heatmap_colour = (spearman_rho - mean(spearman_rho)) / sd(spearman_rho)) %>% ungroup(),
      "EDF6_b_scc_decon_vs_CTA.csv")
-wcsv(bind_rows(stats_cta), "EDF6_b_stats.csv")
+wcsv(descr(bind_rows(stats_cta)), "EDF6_b_stats.csv")
 correspondences_cta <- list("B-cells" = "autoanno_Immune", "T-cells" = "autoanno_Immune", "Plasmablasts" = "autoanno_Immune",
                             "Myeloid" = "autoanno_Immune", "Epithelial" = c("autoanno_Tumor", "autoanno_Normal-gland"),
                             "CAFs" = "autoanno_Stroma", "Endothelial" = "autoanno_Stroma", "PVL" = "autoanno_Stroma")
