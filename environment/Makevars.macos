@@ -1,0 +1,13 @@
+# Used by setup.sh on macOS only (R_MAKEVARS_USER).
+# clang >= 19 turns this warning into an error; Boost headers (BH 1.87) used by
+# BiocParallel 1.36 trigger it.
+CXXFLAGS += -Wno-missing-template-arg-list-after-template-kw
+CXX11FLAGS += -Wno-missing-template-arg-list-after-template-kw
+CXX14FLAGS += -Wno-missing-template-arg-list-after-template-kw
+CXX17FLAGS += -Wno-missing-template-arg-list-after-template-kw
+CXX20FLAGS += -Wno-missing-template-arg-list-after-template-kw
+
+# r-base's Makeconf points FLIBS at the gfortran version it was built with
+# (e.g. lib/gcc/<triplet>/14.3.0); add the library dir of the gfortran installed
+# in the env so -lheapt_w / -lgfortran resolve (Matrix and other Fortran packages).
+FLIBS += -L$(dir $(shell $(FC) -print-libgcc-file-name))

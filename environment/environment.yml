@@ -1,41 +1,52 @@
 # Conda: R + system libraries. R packages: environment/renv.lock
 # SpaGE (spatial imputation): environment/spage.lock.json + environment/install_spage.sh
 # Full stack: bash environment/setup.sh
+# Versions solve together on linux-64, osx-64 and osx-arm64 (conda-forge only).
+# `compilers=1.11.0` gives clang 19 + gfortran 14 on macOS and GCC 14 on Linux
+# (GCC 15 defaults to C23, which breaks some older R packages' C code).
 name: simplex
 channels:
   - conda-forge
   - bioconda
+  - nodefaults
 dependencies:
   - r-base=4.3.3
-  - r-irkernel
-  - libarrow=18.1
-  - pyarrow=18.1
-  - python=3.12
-  - pip
-  - git
+  - r-irkernel=1.3.2
+  - r-renv=1.1.5
+  - libarrow=18.1.0
+  - pyarrow=18.1.0
+  - python=3.12.16
+  - pip=26.2.2
+  - git=2.56.0
   - numpy=1.26.4
   - pandas=2.2.2
   - scipy=1.13.0
   - scikit-learn=1.5.0
-  - compilers
-  - cmake
-  - make
-  - pkg-config
-  - libxml2
-  - curl
-  - openssl
-  - hdf5
-  - libgit2
-  - cairo
-  - harfbuzz
-  - freetype
-  - geos
-  - gdal
-  - proj
-  - libpng
-  - jpeg
-  - zlib
-  - xz
-  - zeromq
-  - pip:
-      - loompy
+  - h5py=3.16.0
+  - matplotlib=3.11.2
+  - seaborn=0.13.2
+  - jupyterlab=4.6.6
+  - loompy=3.0.8
+  - compilers=1.11.0
+  - cmake=4.5.1
+  - make=4.4.1
+  - pkg-config=0.29.2
+  - libxml2=2.15.4
+  - curl=8.23.0
+  - openssl=3.6.5
+  - hdf5=1.14.6
+  - libgit2=1.9.7
+  - cairo=1.18.6
+  - expat=2.11.0
+  - glib=2.90
+  - imagemagick=7.1.2_31
+  - harfbuzz=15.0.0
+  - freetype=2.14.3
+  - geos=3.15.0
+  - gdal=3.13.3
+  - proj=9.9.0
+  - libpng=1.6.59
+  - libjpeg-turbo=3.2.1
+  - zlib=1.3.2
+  - xz=5.8.3
+  - zeromq=4.3.5

@@ -4,13 +4,13 @@ Four **top-level** areas. **`raw_data/` is separate** from the processed trees (
 
 | Folder | Role | Submission |
 |--------|------|------------|
-| `raw_data/` | FASTQs and microscopy (local curation layout) | **Separate** sequence-data deposit (complete; not bundled with processed data) |
+| `raw_data/` | FASTQs and microscopy (local curation layout) | **Separate** sequence-data deposit (in preparation; not bundled with processed data) |
 | `single_nuclei/` | Processed snRNA: CellRanger → CellBender → Seurat objects | Main processed deposit |
 | `spatial/` | Processed spatial: SpaceRanger, Xenium, Visium Seurat objects | Main processed deposit |
-| `other/` | CTA, histopathology, public reference atlases | Main processed deposit |
+| `other/` | CTA, histopathology, public reference atlases, FANS flow cytometry | Main processed deposit |
 
-- **Processed data (figures / re-run from matrices):** [Zenodo](https://doi.org/10.5281/zenodo.21497736) (DOI [10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)). Download `single_nuclei.tar`, `spatial.tar`, `other.tar`, and `figs.tar`, extract into the repo root, and place `sample_metadata.csv` in `data/`. Install the R environment first: [`../README.md`](../README.md#2-install-environment).
-- **Raw sequencing data:** deposited **separately** from the processed archive (same folder layout as `raw_data/` below; linked from the Zenodo record). Not required to run the analysis notebooks.
+- **Processed data (figures / re-run from matrices):** [Zenodo](https://doi.org/10.5281/zenodo.21497736) (DOI [10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)). Run `bash scripts/fetch_data.sh` from the repo root: it downloads the archives, checks their MD5 sums, unpacks them here and in `figs/`, and removes the archives. Install the R environment first: [`../README.md`](../README.md#2-install-environment).
+- **Raw sequencing data:** to be deposited **separately** from the processed archive (same folder layout as `raw_data/` below; deposit in preparation). Not required to run the analysis notebooks.
 - **Tracking:** directory structure and `.md` files are git-tracked; data files are gitignored. The Zenodo deposit is the canonical complete copy.
 - **IDs:** breast cancer `patient1`–`patient10`; prostate `pt10` / `pt20`; mouse brain spatial sections `A` / `B` (snRNA object `MB_2` from CellBender `sample_2`). No source institution IDs or dates in paths or filenames.
 - **`55um` = standard Visium** (55 µm spot pitch), not section thickness. Contrast with `HD` (Visium HD, 2 µm bins). Fresh-frozen breast (patient10) is standard Visium → under `55um/`.
@@ -107,7 +107,8 @@ data/
     │       ├── l5_all.loom                # NOT in Zenodo deposit — fetch from mousebrain.org/adolescent
     │       └── allen_cortex.rds           # bundled (Allen cortex reference)
     ├── CTA/
-    └── histpathology_visium/
+    ├── histpathology_visium/
+    └── FANS/                              # flow cytometry gate statistics + per-nucleus exports (EDF 3)
 ```
 
 ---
@@ -125,6 +126,7 @@ Paths come from [`../config.R`](../config.R): `CELLRANGER`, `CELLBENDER`, `SN_RD
 | `spatial/r_objects/…/*.rds` | Visium Seurat + deconvolution maps | Breast / prostate analysis |
 | `spatial/xenium/…` | Xenium Analyzer output | `analysis_cellStateLevel.ipynb` |
 | `other/CTA/`, `other/histpathology_visium/` | Per-patient CSVs | `analysis_majorLevel.ipynb` |
+| `other/FANS/` | FlowJo gate statistics, per-nucleus DAPI exports ([README](other/FANS/README.md)) | `scripts/extra/source_data_fans.R` (EDF 3) |
 | `other/external_references/` | Public atlases | See [`../docs/data_availability.md`](../docs/data_availability.md). **`l5_all.loom`** (Zeisel mouse brain, ~18 GB) is **not** in the Zenodo deposit — download from [mousebrain.org/adolescent](http://mousebrain.org/adolescent/) into `mouse_brain_atlas/`. |
 
 **Git-tracked metadata** in [`../resources/`](../resources/):
@@ -179,7 +181,7 @@ Prostate: `prostate_AP5_P2` → `pt10`, `pt20`. Barcode provenance: `remove_befo
 | Processed snRNA + spatial (CellRanger, CellBender, SpaceRanger, objects, Xenium) | Complete; barcode-verified vs manuscript `.rds` |
 | Main Zenodo deposit (`single_nuclei/`, `spatial/`, `other/`, `figs/`) | Complete |
 | Analysis notebooks | All manuscript and supplementary notebooks finalized |
-| Raw sequencing (`raw_data/`) | Complete — separate public deposit (linked from Zenodo record) |
+| Raw sequencing (`raw_data/`) | Curated locally; separate public deposit in preparation |
 | Raw snRNA HD breast (`visHD_BC_rep*`) | Complete (flat in `breast_cancer/`; multiplex patient4 + patient5) |
 | Raw spatial HD breast (`raw_data/spatial/breast_cancer/HD/`) | Complete (Visium HD spatial FASTQs for patients 4 and 5) |
 | patient10 H&E / CytAssist source TIFFs | Complete (`raw_data/spatial/breast_cancer/55um/patient10/patient10_{1,2}/images/`) |

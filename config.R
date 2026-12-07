@@ -21,8 +21,10 @@ HISTO_DIR    <- file.path(OTHER_ROOT, "histpathology_visium")
 RESOURCES    <- here::here("resources")
 
 # ---- 2. HDF5 library -------------------------------------------------------
-HDF5_LIB <- "/home/m.abreumachado/apps/hdf5/lib/libhdf5_hl.so.200"  # set NULL if not needed
-if (!is.null(HDF5_LIB) && file.exists(HDF5_LIB)) {
+# Optional: only if your system HDF5 must be preloaded, set SIMPLEX_HDF5_LIB to the
+# path of libhdf5_hl (e.g. in ~/.Renviron). Not needed with the conda env.
+HDF5_LIB <- Sys.getenv("SIMPLEX_HDF5_LIB")
+if (nzchar(HDF5_LIB) && file.exists(HDF5_LIB)) {
   dyn.load(HDF5_LIB)
 }
 

@@ -2,6 +2,8 @@
 
 Reproducible R + Python stack for SIMPlex_analysis. **Single entry point:** `bash environment/setup.sh`.
 
+Needs `mamba` or conda ≥ 23.10; the older classic conda solver cannot solve this environment. The first run compiles the R packages from source (30–60+ min).
+
 ## Files
 
 | File | Role |
@@ -19,7 +21,7 @@ Reproducible R + Python stack for SIMPlex_analysis. **Single entry point:** `bas
 Conda pins the SpaGE runtime stack in `environment.yml`:
 
 - `numpy`, `pandas`, `scipy`, `scikit-learn`
-- `loompy` (pip; used from R via reticulate in notebooks)
+- `loompy` (used from R via reticulate in notebooks)
 
 **SpaGE** is not on PyPI. It is installed from GitHub at the commit in `spage.lock.json` via `install_spage.sh` (called automatically by `setup.sh`). Source is cloned to `environment/vendor/SpaGE/` (gitignored).
 

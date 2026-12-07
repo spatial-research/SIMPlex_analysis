@@ -25,22 +25,17 @@ if [[ ! -f "$SETUP_PY" ]]; then
   exit 1
 fi
 
-mapfile -t _spage_lock < <(
+# Single-line read works with macOS's bash 3.2 (mapfile needs bash >= 4).
+read -r SPAGE_REPO SPAGE_COMMIT SPAGE_VERSION < <(
   python3 - "$LOCKFILE" <<'PY'
 import json
 import sys
 
 lock = json.load(open(sys.argv[1], encoding="utf-8"))
 spage = lock["SpaGE"]
-print(spage["repository"])
-print(spage["commit"])
-print(spage["package_version"])
+print(spage["repository"], spage["commit"], spage["package_version"])
 PY
-)
-SPAGE_REPO="${_spage_lock[0]}"
-SPAGE_COMMIT="${_spage_lock[1]}"
-SPAGE_VERSION="${_spage_lock[2]}"
-unset _spage_lock
+) || true
 
 if [[ -z "$SPAGE_REPO" || -z "$SPAGE_COMMIT" || -z "$SPAGE_VERSION" ]]; then
   echo "Failed to parse SpaGE pin from $LOCKFILE" >&2
@@ -49,7 +44,10 @@ fi
 
 # shellcheck source=/dev/null
 source "$(conda info --base)/etc/profile.d/conda.sh"
+# Compiler activation scripts read unset variables; relax `set -u` while activating.
+set +u
 conda activate simplex
+set -u
 
 checkout_spage() {
   mkdir -p "$(dirname "$VENDOR")"
