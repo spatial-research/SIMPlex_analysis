@@ -19,6 +19,7 @@ pt10_HD,pt10,FFPE,Prostate Cancer,2019,1 x 1 cm,Visium HD,NA,1,6475,5659,625,726
 pt20_HD,pt20,FFPE,Prostate Cancer,2019,1 x 1 cm,Visium HD,NA,1,9905,7734,377,439
 median_global,,,,,,,,1,10142,7706,768,926
 median_BC,,,,,,,,1,10379,7678,789,950
+median_BC_FFPE,,,,,,,,1,10120,7454,768,926
 median_mouse,,,,,,,,1,14575,11129,2747,5047
 median_PC,,,,,,,,1,8190,6696,501,582
 legend,"Clinical metadata and snRNA-seq QC metrics per analysed sample. Summary rows (median_*) report cohort medians of numeric columns; controls excluded. Controls (patient*_ctrl*) are SIMPlex technical control experiments, not in integrative BC analysis. patient3 excluded (low quality). Mouse snRNA metrics: MB_2 only. NA, not available.",Tissue preservation: FF (fresh-frozen) or FFPE (formalin-fixed paraffin-embedded).,Molecular subtype annotation.,Year of tumour tissue collection.,Approximate area of the tissue section used for scraping.,"Spatial transcriptomics platform for the matched section (e.g. Visium, Visium HD).",RNA quality metric: DV200 (FFPE) or RIN (FF); NA if not available.,Number of snRNA-seq libraries merged for this specimen during QC.,Nuclei called by CellBender (v0.3) before QC; summed across pools where applicable.,Nuclei retained in the final post-QC Seurat object used for analysis.,Median genes detected per nucleus (nFeature_RNA) in the final object.,Median UMIs per nucleus (nCount_RNA) in the final object.
