@@ -18,7 +18,7 @@
 # The link and token are never printed or stored.
 set -euo pipefail
 
-RECORD=21497736
+RECORD=25015898
 API="https://zenodo.org/api/records/$RECORD/files"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DOWNLOADS="$REPO_ROOT/data/.download"

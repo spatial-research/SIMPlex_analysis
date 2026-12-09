@@ -4,7 +4,7 @@ Script outputs from the SIMPlex pipeline. Figure files (PDF, PNG, HTML, …) are
 
 ## Get the figures
 
-**Zenodo:** [DOI 10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)
+**Zenodo:** [DOI 10.5281/zenodo.25015898](https://doi.org/10.5281/zenodo.25015898)
 
 Run `bash scripts/fetch_data.sh figs.tar` from the repo root (or download `figs.tar` from the record and extract it in the repo root), or regenerate by running notebooks ([pipeline order](../README.md#5-run-the-pipeline)).
 

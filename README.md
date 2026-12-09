@@ -4,7 +4,7 @@
 > Machado MT, He M, Alonso Galicia L, *et al.*
 > Corresponding author: Joakim Lundeberg (KTH Royal Institute of Technology / SciLifeLab)
 
-SIMPlex (**S**ingle-section **I**ntegrated **M**ulti-layer **P**rofiling) generates paired Visium spatial transcriptomics and Chromium snRNA-seq from the **same tissue section**. This repository holds the analysis code and small metadata files needed to reproduce the paper figures from the deposited data ([Zenodo DOI 10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)).
+SIMPlex (**S**ingle-section **I**ntegrated **M**ulti-layer **P**rofiling) generates paired Visium spatial transcriptomics and Chromium snRNA-seq from the **same tissue section**. This repository holds the analysis code and small metadata files needed to reproduce the paper figures from the deposited data ([Zenodo DOI 10.5281/zenodo.25015898](https://doi.org/10.5281/zenodo.25015898)).
 
 ---
 
@@ -190,7 +190,7 @@ HDF5_LIB  <- "/path/to/libhdf5_hl.so.200"   # or NULL to skip
 
 ### 4. Populate `data/` and `figs/`
 
-Run `bash scripts/fetch_data.sh` from the repo root. It downloads the [Zenodo](https://doi.org/10.5281/zenodo.21497736) archives, checks their MD5 sums, unpacks them into `data/` and `figs/`, and removes the archives (`--list` shows the files; named archives can be fetched on their own). Raw FASTQs are deposited **separately** (see `[docs/data_availability.md](docs/data_availability.md)`).
+Run `bash scripts/fetch_data.sh` from the repo root. It downloads the [Zenodo](https://doi.org/10.5281/zenodo.25015898) archives, checks their MD5 sums, unpacks them into `data/` and `figs/`, and removes the archives (`--list` shows the files; named archives can be fetched on their own). Raw FASTQs are deposited **separately** (see `[docs/data_availability.md](docs/data_availability.md)`).
 
 **Before mouse brain analysis:** download `l5_all.loom` (~18 GB) from [mousebrain.org/adolescent](http://mousebrain.org/adolescent/) and place it at `data/other/external_references/mouse_brain_atlas/l5_all.loom` (not bundled in the Zenodo archive). See `[docs/data_availability.md](docs/data_availability.md#mouse-brain-atlas--zeisel-et-al-2018)`.
 
@@ -230,7 +230,7 @@ Every R notebook starts with `source(here::here("config.R"))`.
 
 ## Data and code availability
 
-- **Processed data** (matrices, SpaceRanger/Xenium outputs, R objects, annotations) — [Zenodo](https://doi.org/10.5281/zenodo.21497736) (DOI [10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736))
+- **Processed data** (matrices, SpaceRanger/Xenium outputs, R objects, annotations) — [Zenodo](https://doi.org/10.5281/zenodo.25015898) (DOI [10.5281/zenodo.25015898](https://doi.org/10.5281/zenodo.25015898))
 - **Raw sequencing data** — separate public repository (deposit in preparation; accession to be added; layout mirrors `data/raw_data/`)
 - **Public references** — see `[docs/data_availability.md](docs/data_availability.md)`
 

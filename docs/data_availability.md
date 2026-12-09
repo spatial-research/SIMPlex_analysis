@@ -6,7 +6,7 @@ Mirrors the manuscript "Code and Data availability" section. Use alongside [`dat
 
 ## Deposited processed data
 
-**Zenodo** — [DOI 10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)
+**Zenodo** — [DOI 10.5281/zenodo.25015898](https://doi.org/10.5281/zenodo.25015898)
 
 Contains: `single_nuclei.tar`, `spatial_spaceranger.tar`, `spatial_r_objects.tar`, `spatial_xenium.tar`, `other.tar`, `figs.tar`, and `sample_metadata.csv` — R objects (`.rds`), CTA and histopathology CSVs, Xenium outputs (patients 4, 5), SpaceRanger outputs, CellRanger / CellBender matrices, prostate and mouse brain processed data, and external reference files under `data/other/`.
 

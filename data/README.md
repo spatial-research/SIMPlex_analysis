@@ -9,7 +9,7 @@ Four **top-level** areas. **`raw_data/` is separate** from the processed trees (
 | `spatial/` | Processed spatial: SpaceRanger, Xenium, Visium Seurat objects | Main processed deposit |
 | `other/` | CTA, histopathology, public reference atlases, FANS flow cytometry | Main processed deposit |
 
-- **Processed data (figures / re-run from matrices):** [Zenodo](https://doi.org/10.5281/zenodo.21497736) (DOI [10.5281/zenodo.21497736](https://doi.org/10.5281/zenodo.21497736)). Run `bash scripts/fetch_data.sh` from the repo root: it downloads the archives, checks their MD5 sums, unpacks them here and in `figs/`, and removes the archives. Install the R environment first: [`../README.md`](../README.md#2-install-environment).
+- **Processed data (figures / re-run from matrices):** [Zenodo](https://doi.org/10.5281/zenodo.25015898) (DOI [10.5281/zenodo.25015898](https://doi.org/10.5281/zenodo.25015898)). Run `bash scripts/fetch_data.sh` from the repo root: it downloads the archives, checks their MD5 sums, unpacks them here and in `figs/`, and removes the archives. Install the R environment first: [`../README.md`](../README.md#2-install-environment).
 - **Raw sequencing data:** to be deposited **separately** from the processed archive (same folder layout as `raw_data/` below; deposit in preparation). Not required to run the analysis notebooks.
 - **Tracking:** directory structure and `.md` files are git-tracked; data files are gitignored. The Zenodo deposit is the canonical complete copy.
 - **IDs:** breast cancer `patient1`–`patient10`; prostate `pt10` / `pt20`; mouse brain spatial sections `A` / `B` (snRNA object `MB_2` from CellBender `sample_2`). No source institution IDs or dates in paths or filenames.
