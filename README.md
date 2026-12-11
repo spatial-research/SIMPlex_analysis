@@ -196,7 +196,7 @@ Run `bash scripts/fetch_data.sh` from the repo root. It downloads the [Zenodo](h
 
 Details: `[data/README.md](data/README.md)`, `[figs/README.md](figs/README.md)`.
 
-**Deposit status:** Processed data (`single_nuclei/`, `spatial/`, `other/`, `figs/`) is in the Zenodo archive and barcode-verified. Raw FASTQs and source microscopy (`raw_data/`) go to a separate deposit, which is in preparation. See `[data/README.md](data/README.md)`.
+**Deposit status:** Processed data (`single_nuclei/`, `spatial/`, `other/`, `figs/`) is in the Zenodo archive and barcode-verified. Raw FASTQs and H&E/CytAssist images are deposited in GEO under accession [GSE359140](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359140). See `[data/README.md](data/README.md)`.
 
 ### 5. Run the pipeline
 
@@ -231,7 +231,7 @@ Every R notebook starts with `source(here::here("config.R"))`.
 ## Data and code availability
 
 - **Processed data** (matrices, SpaceRanger/Xenium outputs, R objects, annotations) — [Zenodo](https://doi.org/10.5281/zenodo.25015898) (DOI [10.5281/zenodo.25015898](https://doi.org/10.5281/zenodo.25015898))
-- **Raw sequencing data** — separate public repository (deposit in preparation; accession to be added; layout mirrors `data/raw_data/`)
+- **Raw sequencing data and images** — GEO [GSE359140](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359140); raw Visium data for six breast cancer sections are also at EGA (EGAD00001016794)
 - **Public references** — see `[docs/data_availability.md](docs/data_availability.md)`
 
 For questions about reproducing specific figures, see `docs/script_to_figure_map.md`, `[docs/manuscript_figure_map.md](docs/manuscript_figure_map.md)`, and section headers in each notebook.

@@ -12,7 +12,7 @@
 # script before unpacking. Each file is checked against Zenodo's MD5 first,
 # archives are deleted after unpacking, and re-runs skip files already in place.
 #
-# While the record is not public, the script asks for the Zenodo share link
+# If the record is not public, the script asks for the Zenodo share link
 # (input hidden; the full link or just the token after "token=").
 # For non-interactive runs, set the token instead: ZENODO_TOKEN='...'
 # The link and token are never printed or stored.

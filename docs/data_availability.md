@@ -20,9 +20,9 @@ After download, extract the `.tar` archives into the repo root:
 
 Processed layers are present and barcode-verified. The analysis notebooks do **not** require raw FASTQs.
 
-## Raw sequencing data (separate deposit)
+## Raw sequencing data (GEO)
 
-Raw FASTQs and source microscopy are **not** bundled in the main Zenodo processed archive. They will be deposited in a **separate** public repository (in preparation; accession to be added), using the same directory layout as `data/raw_data/` in this project (documented in [`data/README.md`](../data/README.md)).
+Raw FASTQs and H&E/CytAssist images are **not** bundled in the Zenodo processed archive. They are deposited in GEO under accession [GSE359140](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359140). File names on GEO carry a `SIMPlex_` prefix; the table below shows where each set sits in this project's `data/raw_data/` layout (documented in [`data/README.md`](../data/README.md)).
 
 | Cohort | Modality | Notes |
 |--------|----------|--------|
